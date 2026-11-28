@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robiatul Adawiah - Portofolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,800&family=Quicksand:wght@500;600;700&family=Space+Mono:wght@400;700&family=Playball&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { pinky:'#F4A7D3', darkgreen:'#1F4D2B', cream:'#F3EBDD', skyblue:'#4A8FE7' },
+    fontFamily: { serif:['Playfair Display','serif'], mono:['Space Mono','monospace'], sans:['Quicksand','sans-serif'] },
+    boxShadow: { sticker:'4px 4px 0px 0px #1F4D2B' }
+  } } }
+</script>
+
+<style>
+/* ===== DASAR ===== */
+body { font-family:'Quicksand',sans-serif; overflow-x:hidden; background:#F3EBDD; color:#1F4D2B; }
+::-webkit-scrollbar { width:10px; }
+::-webkit-scrollbar-track { background:#F3EBDD; border-left:2px solid #1F4D2B; }
+::-webkit-scrollbar-thumb { background:#F4A7D3; border:2px solid #1F4D2B; border-radius:10px; }
+.reveal { opacity:0; transform:translateY(40px); transition:all .8s ease-out; }
+.reveal.active { opacity:1; transform:none; }
+.highlight-pink { background:linear-gradient(180deg,transparent 45%,#F4A7D3 45%,#F4A7D3 90%,transparent 90%); padding:0 4px; font-weight:700; }
+.pill { display:inline-block; background:#fff; border:4px solid #1F4D2B; border-radius:999px; padding:.5rem 1rem; box-shadow:4px 4px 0 #1F4D2B; margin-bottom:2rem; }
+.pill h3, .pill h2 { font-family:'Space Mono',monospace; font-weight:700; }
+.tag { display:inline-block; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid #1F4D2B; background:#F4A7D3; }
+.tag.b { background:#4A8FE7; }
+
+/* ===== BINDER CLIP ===== */
+.binder-clip-wrapper { position:absolute; top:-15px; left:50%; transform:translateX(-50%); z-index:20; }
+.binder-clip-body { width:60px; height:25px; background:#222; border-radius:4px; box-shadow:inset 0 2px 5px rgba(255,255,255,.3),0 4px 6px rgba(0,0,0,.4); }
+.binder-clip-wire { position:absolute; width:40px; height:35px; border:3px solid #d1d5db; border-radius:10px 10px 0 0; top:-30px; }
+.wire-left { left:5px; transform:rotate(-15deg); transform-origin:bottom left; }
+.wire-right { right:5px; transform:rotate(15deg); transform-origin:bottom right; }
+
+/* ===== NOKIA ===== */
+.nokia-body { background:#9ca3af; border-radius:30px 30px 40px 40px; border:6px solid #4b5563;
+  box-shadow:inset 4px 4px 10px rgba(255,255,255,.3),inset -4px -4px 10px rgba(0,0,0,.3),10px 10px 0 #1F4D2B; }
+.nokia-screen-bezel { background:#374151; border-radius:15px; border:2px solid #1f2937; }
+.nokia-button { background:#d1d5db; border:2px solid #6b7280; border-radius:12px; box-shadow:0 2px 0 #4b5563; }
+
+/* ===== JENDELA RETRO ===== */
+.retro-window { background:#c0c0c0; border:2px solid; border-color:#dfdfdf #0a0a0a #0a0a0a #dfdfdf; }
+.retro-titlebar { background:linear-gradient(90deg,#000080,#1084d0); }
+.retro-btn { background:#c0c0c0; border:2px solid; border-color:#fff #0a0a0a #0a0a0a #fff; display:flex; align-items:center; justify-content:center; font-weight:bold; cursor:pointer; }
+.retro-btn:active { border-color:#0a0a0a #fff #fff #0a0a0a; }
+.sticker-card { background:#fff; border:4px solid #1F4D2B; border-radius:16px; transition:all .2s ease; cursor:pointer; padding:1rem; }
+.sticker-card:hover { transform:scale(1.05) rotate(2deg); box-shadow:6px 6px 0 #F4A7D3; }
+.sticker-card .thumb { height:8rem; background:#e5e7eb; border:2px solid #1F4D2B; margin-bottom:.75rem; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:2.25rem; }
+.sticker-card .thumb img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.folder-item { display:flex; align-items:center; gap:.5rem; color:#fff; font-size:.75rem; margin-bottom:.5rem; cursor:pointer; }
+.folder-item:hover { text-decoration:underline; }
+
+/* ===== TIMELINE ===== */
+.tl { position:relative; border-left:4px solid #1F4D2B; margin-left:1rem; padding-left:1.5rem; padding-bottom:2rem; }
+.tl::before { content:""; position:absolute; left:-10px; top:6px; width:14px; height:14px; background:#fff; border:3px solid #1F4D2B; border-radius:50%; }
+.tl h4 { display:inline-block; font-weight:700; font-size:1.5rem; margin-bottom:.25rem; background:#fff; padding:0 .5rem; border:2px solid #1F4D2B; }
+.tl .dt { font-family:'Space Mono',monospace; font-size:.875rem; font-weight:700; margin-bottom:.5rem; }
+.tl .org { font-weight:700; margin-bottom:.25rem; }
+.tl ul { list-style:disc; padding:.5rem .5rem .5rem 1.75rem; font-size:.875rem; font-weight:500; background:rgba(255,255,255,.5); border:1px solid rgba(31,77,43,.3); border-radius:4px; }
+
+/* ===== DOKUMENTASI (POLAROID) ===== */
+.polaroid { position:relative; width:clamp(130px,38%,190px); background:#fff; padding:8px 8px 30px; box-shadow:0 4px 10px rgba(0,0,0,.25); transition:transform .2s; }
+.polaroid img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; background:#e5e5e5; }
+.polaroid p { position:absolute; bottom:5px; left:0; right:0; text-align:center; font-family:'Playball',cursive; font-size:1rem; }
+.polaroid::before { content:""; position:absolute; top:-10px; left:50%; width:58px; height:20px; transform:translateX(-50%) rotate(-3deg); background:rgba(142,91,181,.65); }
+.polaroid.t2::before { background:rgba(255,216,77,.8); }
+.polaroid.t3::before { background:rgba(168,213,181,.85); }
+.polaroid:hover { transform:rotate(0) scale(1.06) !important; z-index:10; }
+
+/* ===== SOFTWARE & SKILL (AMPLOP) ===== */
+.sk-section { background:linear-gradient(rgba(255,247,236,.45),rgba(255,247,236,.45)),url('bunga.jpg') center/cover; }
+.sk-script { font-family:'Playball',cursive; line-height:1; }
+.sk-env { position:relative; width:min(92vw,560px); aspect-ratio:560/540; }
+.sk-env > * { position:absolute; }
+.sk-back { left:0; right:0; bottom:0; height:66%; background:#F4A7D3; border-radius:6px 6px 12px 12px; z-index:1; }
+.sk-flap { left:0; right:0; bottom:64%; height:30%; background:#F9C6E2; clip-path:polygon(0 100%,50% 0,100% 100%); z-index:1; }
+.sk-letter { left:7%; right:7%; top:6%; bottom:30%; background:#FFFDF6; border-radius:8px; transform:rotate(-2deg); box-shadow:0 4px 14px rgba(0,0,0,.15); padding:5% 5% 0; z-index:2; }
+.sk-front { left:0; right:0; bottom:0; height:46%; background:linear-gradient(180deg,#F08DC0,#EE7DB6); clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%); border-radius:0 0 12px 12px; z-index:3; }
+.sk-icons { display:grid; grid-template-columns:repeat(6,1fr); gap:6% 3%; padding-top:2%; }
+.sk-tile { height:clamp(40px,9vw,60px); background:#fff; border:2px solid #1F4D2B; border-radius:12px; display:flex; align-items:center; justify-content:center; transition:transform .2s; }
+.sk-tile:hover { transform:translateY(-4px) rotate(-3deg); }
+.sk-tile img { width:55%; height:55%; object-fit:contain; }
+.sk-label { font-size:clamp(9px,1.9vw,12px); font-weight:700; text-align:center; margin-top:4px; }
+.sk-sticker { z-index:4; font-weight:800; font-size:clamp(9px,2.3vw,15px); padding:.35em .9em; white-space:nowrap; box-shadow:2px 3px 0 rgba(0,0,0,.2); transition:transform .2s; color:#fff; }
+.sk-sticker:hover { transform:scale(1.12) rotate(0deg) !important; }
+.sk-sticker.pill-s { border-radius:999px; }
+
+/* ===== SERTIFIKAT ===== */
+.cert { background:#fff; border:4px solid #1F4D2B; border-radius:24px; padding:1.25rem; box-shadow:4px 4px 0 #1F4D2B; width:100%; max-width:24rem; transition:all .2s; }
+.cert:hover { transform:rotate(0) translateY(-4px) !important; }
+.cert img.pic { display:block; width:100%; height:11rem; object-fit:cover; object-position:top; border:2px solid #1F4D2B; margin-bottom:1rem; }
+.cert .icon { height:8rem; border:2px solid #1F4D2B; display:flex; align-items:center; justify-content:center; font-size:3rem; margin-bottom:1rem; }
+.cert h3 { font-size:1.25rem; font-weight:700; }
+.cert p { font-family:'Space Mono',monospace; font-size:.875rem; color:#4b5563; margin:.25rem 0 .75rem; }
+.cert a { display:inline-block; padding:.25rem .75rem; font-size:.875rem; font-weight:700; background:#F4A7D3; border:2px solid #1F4D2B; border-radius:999px; }
+.cert a:hover { text-decoration:underline wavy; }
+
+/* ===== BSOD (EASTER EGG) ===== */
+#bsod { position:fixed; inset:0; background:#0000AA; color:#fff; font-family:'Courier New',monospace; z-index:9999; display:none; flex-direction:column; padding:10%; }
+</style>
+</head>
+
+<body class="selection:bg-pinky selection:text-darkgreen">
+
+<!-- 1. HERO -->
+<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
+         style="background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.2)),url('rumput.jpg') center/cover;">
+    <div class="relative z-10 text-center reveal">
+        <h1 style="font-family:'Playball',cursive; font-size:clamp(5rem,17vw,15rem); line-height:1.1; color:#F4A7D3; text-shadow:0 6px 24px rgba(0,0,0,.3);">Portofolio</h1>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:clamp(2rem,5vw,4rem); color:#fff; margin-top:.5rem; text-shadow:0 2px 10px rgba(0,0,0,.4);">Robiatul Adawiah</p>
+    </div>
+    <a href="#tentang" class="absolute bottom-10 animate-bounce bg-white border-2 border-darkgreen rounded-full p-2" aria-label="Scroll ke bawah">
+        <svg class="w-6 h-6 text-darkgreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+    </a>
+</section>
+
+<!-- 2. TENTANG SAYA -->
+<section id="tentang" class="pt-40 pb-44 relative"
+         style="background-color:#F3EBDD; background-image:linear-gradient(180deg,rgba(47,107,58,.85) 0%,rgba(143,184,144,.5) 10%,rgba(243,235,221,0) 25%,rgba(243,235,221,0) 58%,rgba(249,211,232,.7) 80%,rgba(141,184,234,.85) 100%),url('linen.jpg'); background-size:cover; background-position:center;">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+
+            <!-- Kiri: HP Nokia -->
+            <div class="md:col-span-4 flex justify-center reveal relative">
+                <div class="absolute -top-12 -right-8 md:-right-16 bg-white border-4 border-darkgreen rounded-2xl p-3 shadow-sticker z-20 rotate-6 animate-pulse">
+                    <p class="font-mono font-bold text-lg">Hai, aku Atul!</p>
+                </div>
+                <div class="nokia-body w-[240px] p-4 flex flex-col items-center">
+                    <div class="w-12 h-2 bg-gray-600 rounded-full mb-4"></div>
+                    <div class="nokia-screen-bezel w-full p-2 mb-4">
+                        <div class="bg-[#879E67] h-[200px] border-4 border-darkgreen rounded overflow-hidden">
+                            <img src="atul4.jpeg" alt="Foto Atul" class="w-full h-full object-cover object-top">
+                        </div>
+                    </div>
+                    <div class="flex justify-between w-full px-2 mb-2">
+                        <div class="w-10 h-6 nokia-button rounded-t-full"></div>
+                        <div class="w-12 h-10 nokia-button rounded-full"></div>
+                        <div class="w-10 h-6 nokia-button rounded-t-full"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 w-full px-2 pb-2">
+                        <div class="h-6 nokia-button"></div><div class="h-6 nokia-button"></div><div class="h-6 nokia-button"></div>
+                        <div class="h-6 nokia-button"></div><div class="h-6 nokia-button"></div><div class="h-6 nokia-button"></div>
+                        <div class="h-6 nokia-button"></div><div class="h-6 nokia-button"></div><div class="h-6 nokia-button"></div>
+                        <div class="h-6 nokia-button rounded-bl-xl"></div><div class="h-6 nokia-button"></div><div class="h-6 nokia-button rounded-br-xl"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanan: teks & kontak -->
+            <div class="md:col-span-8 space-y-8 reveal">
+                <div>
+                    <h2 class="font-serif italic text-5xl md:text-6xl text-pinky mb-4" style="-webkit-text-stroke:1px #1F4D2B; text-shadow:2px 2px 0 #1F4D2B;">Halo!</h2>
+                    <p class="text-xl md:text-2xl leading-relaxed font-medium">
+                        Aku <span class="highlight-pink">Robiatul Adawiah</span>, mahasiswa S1 Informatika di
+                        <strong class="border-b-2 border-darkgreen border-dashed">UIN Sultan Maulana Hasanuddin Banten</strong>.
+                        Aku tertarik pada Artificial Intelligence, terutama chatbot berbasis RAG, serta pengembangan web dan back-end.
+                        Aku penasaran dengan cara kerja sistem di balik layar, suka tantangan teknis, cepat beradaptasi dengan teknologi baru,
+                        dan senang membuat solusi digital yang berguna.
+                    </p>
+                </div>
+
+                <div class="bg-white border-2 border-darkgreen p-4 rounded-xl shadow-sticker rotate-1 max-w-sm">
+                    <h3 class="font-mono font-bold text-xl mb-3 border-b-2 border-darkgreen pb-2">Kontak</h3>
+                    <ul class="space-y-3 font-semibold text-lg">
+                        <li class="flex items-center gap-3"><span>📧</span><a href="mailto:robiatuladawiahayu@gmail.com" class="hover:text-pinky hover:underline decoration-wavy">Gmail</a></li>
+                        <li class="flex items-center gap-3 border-t border-gray-200 pt-2"><span>💼</span><a href="https://www.linkedin.com/in/robiatul-adawiahh/" target="_blank" class="hover:text-skyblue hover:underline decoration-wavy">LinkedIn</a></li>
+                        <li class="flex items-center gap-3 border-t border-gray-200 pt-2"><span>📸</span><a href="https://www.instagram.com/robiatul.adwh/" target="_blank" class="hover:text-pinky hover:underline decoration-wavy">Instagram</a></li>
+                        <li class="flex items-center gap-3 border-t border-gray-200 pt-2"><span>💻</span><a href="https://github.com/1RobiatulAdawiah" target="_blank" class="hover:text-gray-500 hover:underline decoration-wavy">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 3. SOFTWARE & SKILL -->
+<section class="sk-section relative py-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-10 reveal">
+
+        <div class="text-center md:text-left md:w-1/3">
+            <p class="sk-script" style="font-size:clamp(3.5rem,9vw,6.5rem); color:#A03A6E;">Software</p>
+            <p class="font-mono font-bold tracking-[.3em] text-sm my-1">AND</p>
+            <p class="sk-script" style="font-size:clamp(3.5rem,9vw,6.5rem); color:#4E7F5A;">Skill</p>
+        </div>
+
+        <div class="sk-env">
+            <div class="sk-flap"></div>
+            <div class="sk-back"></div>
+
+            <div class="sk-letter">
+                <div class="sk-icons">
+                    <div><div class="sk-tile"><img src="vscode.png" alt="VS Code"></div><p class="sk-label">VS Code</p></div>
+                    <div><div class="sk-tile"><img src="anti.jpg" alt="Antigravity"></div><p class="sk-label">Antigravity</p></div>
+                    <div><div class="sk-tile"><img src="https://cdn.simpleicons.org/python" alt="Python"></div><p class="sk-label">Python</p></div>
+                    <div><div class="sk-tile"><img src="https://cdn.simpleicons.org/php" alt="PHP"></div><p class="sk-label">PHP</p></div>
+                    <div><div class="sk-tile"><img src="https://cdn.simpleicons.org/mysql" alt="MySQL"></div><p class="sk-label">MySQL</p></div>
+                    <div><div class="sk-tile"><img src="navicat.jpg" alt="Navicat"></div><p class="sk-label">Navicat</p></div>
+                    <div><div class="sk-tile"><img src="https://cdn.simpleicons.org/git" alt="Git"></div><p class="sk-label">Git</p></div>
+                    <div><div class="sk-tile"><img src="https://cdn.simpleicons.org/googlegemini" alt="Gemini"></div><p class="sk-label">Gemini</p></div>
+                    <div><div class="sk-tile"><img src="langflow.jpg" alt="Langflow"></div><p class="sk-label">Langflow</p></div>
+                    <div><div class="sk-tile"><img src="https://cdn.simpleicons.org/figma" alt="Figma"></div><p class="sk-label">Figma</p></div>
+                    <div><div class="sk-tile"><img src="canva.jpg" alt="Canva"></div><p class="sk-label">Canva</p></div>
+                    <div><div class="sk-tile"><img src="capcut.jpg" alt="CapCut"></div><p class="sk-label">CapCut</p></div>
+                </div>
+            </div>
+
+            <div class="sk-front"></div>
+
+            <!-- Stiker skill (atur posisi lewat top, left/right, rotate) -->
+            <div class="sk-sticker" style="top:-8%; left:0; background:#2F5FB0; border:2px dashed #fff; transform:rotate(-8deg);">Teamwork</div>
+            <div class="sk-sticker" style="top:-9%; left:36%; background:#0F62FE; border:2px solid #fff; transform:rotate(-3deg);">IBM watsonx.ai</div>
+            <div class="sk-sticker pill-s" style="top:-8%; right:2%; background:#8E5BB5; transform:rotate(6deg);">Agentic AI</div>
+            <div class="sk-sticker" style="top:-2%; left:18%; background:#F4A7D3; color:#1F4D2B; border:2px solid #1F4D2B; transform:rotate(4deg);">AI Agent Workflow</div>
+            <div class="sk-sticker pill-s" style="top:8%; left:-10%; background:#0F62FE; border:2px solid #fff; transform:rotate(-5deg);">RAG Evaluation</div>
+
+            <div class="sk-sticker pill-s" style="top:30%; left:-8%; background:#E0443E; transform:rotate(-6deg);">AI Ethics</div>
+            <div class="sk-sticker pill-s" style="top:55%; left:-8%; background:#9B4FB8; transform:rotate(6deg);">Adaptive Learning</div>
+            <div class="sk-sticker pill-s" style="top:64%; left:-4%; background:#3A8DDE; transform:rotate(-7deg);">Prompt Engineering</div>
+            <div class="sk-sticker" style="top:74%; left:12%; background:#1F4D2B; border:2px solid #F4A7D3; transform:rotate(-4deg);">Data Extraction</div>
+            <div class="sk-sticker pill-s" style="top:84%; left:-2%; background:#2F5FB0; transform:rotate(6deg);">Generative AI</div>
+
+            <div class="sk-sticker pill-s" style="top:14%; right:-10%; background:#FFD84D; color:#1F4D2B; border:2px solid #1F4D2B; transform:rotate(8deg);">Communication</div>
+            <div class="sk-sticker" style="top:27%; right:-14%; background:#3E8E55; border:2px solid #fff; transform:rotate(-6deg);">Problem solving</div>
+            <div class="sk-sticker" style="top:40%; right:-14%; background:#FFD84D; color:#1F4D2B; border:2px dashed #1F4D2B; transform:rotate(-5deg);">Critical Thinking</div>
+            <div class="sk-sticker" style="top:53%; right:-9%; background:#E0443E; border:2px solid #FFD84D; transform:rotate(7deg);">Design Thinking</div>
+            <div class="sk-sticker" style="top:63%; right:-2%; background:#3E8E55; border:2px solid #fff; transform:rotate(-5deg);">Evaluation Metrics</div>
+            <div class="sk-sticker pill-s" style="top:76%; right:8%; background:#F28C28; transform:rotate(5deg);">RAG (Langflow)</div>
+
+            <div style="right:-9%; bottom:-6%; font-size:clamp(3.5rem,11vw,6rem); z-index:5; filter:drop-shadow(2px 4px 4px rgba(0,0,0,.2));">🌸</div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. PENGALAMAN + DOKUMENTASI -->
+<section class="py-32 relative flex justify-center overflow-hidden"
+         style="background:linear-gradient(180deg,rgba(74,143,231,.5) 0%,rgba(31,77,43,.7) 100%),url('hutan.jpg') center/cover;">
+    <div class="max-w-7xl w-full px-4 reveal relative z-10 flex flex-col lg:flex-row items-center lg:items-start gap-12">
+
+        <!-- Kiri: papan catatan pink -->
+        <div class="w-full lg:w-3/5">
+            <div class="bg-pinky border-4 border-darkgreen rounded-lg p-8 md:p-10 shadow-[10px_10px_0px_rgba(0,0,0,0.5)] relative -rotate-1"
+                 style="background-image:repeating-linear-gradient(transparent,transparent 31px,#e895c2 31px,#e895c2 32px);">
+
+                <div class="binder-clip-wrapper">
+                    <div class="binder-clip-wire wire-left"></div>
+                    <div class="binder-clip-wire wire-right"></div>
+                    <div class="binder-clip-body"></div>
+                </div>
+
+                <div class="mt-4 space-y-12">
+
+                    <div>
+                        <div class="pill" style="transform:rotate(-2deg);"><h3 class="text-xl">💼 Pengalaman Kerja</h3></div>
+
+                        <div class="tl">
+                            <h4>Asisten Praktikum Pemrograman Web</h4>
+                            <p class="dt">Oktober 2026 - Sekarang</p>
+                            <p class="org">UIN Sultan Maulana Hasanuddin Banten</p>
+                            <ul>
+                                <li>Mendampingi mahasiswa dalam praktikum Pemrograman Web.</li>
+                                <li>Mengajarkan materi <strong>form dan CRUD</strong> dengan PHP dan MySQL.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tl">
+                            <h4>Mahasiswa Magang MBKM</h4>
+                            <p class="dt">Februari 2026 - Juli 2026</p>
+                            <p class="org">BRIN (Pusat Riset Sains Data dan Informasi - HCIV), Bandung</p>
+                            <ul>
+                                <li>Melatih dan menyempurnakan chatbot <strong>Agentic RAG</strong> pada proyek MySRE.</li>
+                                <li>Mengevaluasi <strong>akurasi jawaban</strong> dan <strong>kecepatan respons</strong> chatbot.</li>
+                                <li>Melakukan ekstraksi data bersama rekan tim.</li>
+                                <li>Berkolaborasi dengan tim pengembang backend dan graph database.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pill" style="transform:rotate(2deg);"><h3 class="text-xl">👥 Pengalaman Organisasi</h3></div>
+
+                        <div class="tl">
+                            <h4>Bendahara Umum</h4>
+                            <p class="dt">Januari 2025 - Desember 2025</p>
+                            <p class="org">Senat Mahasiswa Fakultas Sains, UIN SMH Banten</p>
+                            <ul>
+                                <li>Mengelola keuangan dan administrasi organisasi.</li>
+                                <li>Mengawasi serta mengesahkan anggaran program kerja.</li>
+                                <li>Menyusun dan mempertanggungjawabkan laporan keuangan organisasi.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tl">
+                            <h4>Sekretaris Departemen Kominfo</h4>
+                            <p class="dt">Januari 2024 - Desember 2024</p>
+                            <p class="org">DEMA Fakultas Sains, UIN SMH Banten</p>
+                            <ul>
+                                <li>Mengelola administrasi dan dokumentasi departemen.</li>
+                                <li>Mengoordinasikan publikasi informasi dan kegiatan kampus.</li>
+                                <li>Menjembatani komunikasi digital antara mahasiswa dan lembaga.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Kanan: dokumentasi -->
+        <div class="w-full lg:w-2/5 text-center">
+            <div class="pill" style="transform:rotate(2deg);"><h3 class="text-xl">📸 Dokumentasi</h3></div>
+            <div class="flex flex-wrap justify-center gap-8 py-2">
+                <div class="polaroid" style="transform:rotate(-4deg);"><img src="dokumentasi bersama ekspert.jpg.jpeg" alt="Magang BRIN"><p>Magang BRIN</p></div>
+                <div class="polaroid t2" style="transform:rotate(3deg);"><img src="tim_HCIV.jpg" alt="Tim HCIV"><p>Tim HCIV</p></div>
+                <div class="polaroid t3" style="transform:rotate(2deg);"><img src="senat_mahasiswa.jpg" alt="Senat Mahasiswa"><p>Senat Mahasiswa</p></div>
+                <div class="polaroid" style="transform:rotate(-3deg);"><img src="kegiatan_senat.jpg" alt="Kegiatan Senat"><p>Kegiatan Senat</p></div>
+                <div class="polaroid t2" style="transform:rotate(4deg);"><img src="asprak.jpeg" alt="Asprak"><p>Asprak Web</p></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 5. PROJEK (jendela retro) -->
+<section class="py-32 relative flex justify-center overflow-hidden"
+         style="background:linear-gradient(180deg,rgba(74,143,231,.15) 0%,rgba(74,143,231,.05) 100%),url('langit.jpg') center/cover;">
+    <div class="max-w-6xl w-full px-4 relative z-10 reveal">
+
+        <div class="text-center mb-8">
+            <div class="pill" style="margin-bottom:0; padding:.75rem 2rem; transform:rotate(-2deg);"><h2 class="text-3xl">Projek</h2></div>
+        </div>
+
+        <div class="retro-window shadow-2xl flex flex-col mx-auto w-full max-w-5xl h-[600px]" id="mainWindow">
+            <div class="retro-titlebar px-2 py-1 flex justify-between items-center text-white select-none">
+                <span class="text-sm">📁 C:\Users\Atul\Projek</span>
+                <div class="flex gap-1">
+                    <button class="retro-btn w-6 h-6 text-black text-xs font-mono" id="btnMin" aria-label="Minimize">_</button>
+                    <button class="retro-btn w-6 h-6 text-black text-xs font-mono" aria-label="Maximize">□</button>
+                    <button class="retro-btn w-6 h-6 text-black text-xs font-mono font-bold" id="btnClose" aria-label="Tutup">X</button>
+                </div>
+            </div>
+
+            <div class="bg-gray-200 border-b border-gray-400 px-2 py-1 text-sm flex gap-4">
+                <span class="px-1">File</span><span class="px-1">Edit</span><span class="px-1">View</span><span class="px-1">Help</span>
+            </div>
+
+            <div class="flex flex-1 overflow-hidden bg-white" id="windowContent">
+                <!-- Sidebar: klik folder untuk filter projek -->
+                <div class="w-32 md:w-48 bg-gradient-to-b from-blue-400 to-blue-600 p-4 border-r border-gray-400">
+                    <div class="bg-white/20 p-2 rounded">
+                        <p class="text-white font-bold text-sm mb-2 border-b border-white/30 pb-1">Folders</p>
+                        <div class="folder-item" onclick="filterProjek('semua')">📂 Semua</div>
+                        <div class="folder-item" onclick="filterProjek('kuliah')">📁 Kuliah</div>
+                        <div class="folder-item" onclick="filterProjek('brin')">📁 BRIN</div>
+                        <div class="folder-item text-red-200" id="easterEggTrigger">🔒 TOP_SECRET</div>
+                    </div>
+                </div>
+
+                <!-- Grid projek -->
+                <div class="flex-1 p-6 overflow-y-auto bg-gray-50">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                        <div class="sticker-card" data-kat="brin" onclick="openModal('mysre')">
+                            <div class="thumb"><img src="chatbot.jpeg" alt="MySRE Chatbot"></div>
+                            <h4 class="font-bold text-lg leading-tight mb-1">MySRE Chatbot</h4>
+                            <p class="text-xs text-gray-600 font-mono mb-2">Agentic RAG</p>
+                            <div class="flex gap-1 flex-wrap"><span class="tag">Evaluasi RAG</span><span class="tag b">Pelatihan Chatbot</span></div>
+                        </div>
+
+                        <div class="sticker-card" data-kat="kuliah" onclick="openModal('capstone')">
+                           <div class="thumb"><img src="capstone.png" alt="Chatbot Asisten Praktikum"></div>
+                            <h4 class="font-bold text-lg leading-tight mb-1">Chatbot Asisten Praktikum</h4>
+                            <p class="text-xs text-gray-600 font-mono mb-2">Capstone IBM SkillsBuild x Hacktiv8</p>
+                            <div class="flex gap-1 flex-wrap"><span class="tag">Langflow</span><span class="tag b">RAG</span><span class="tag">AstraDB</span><span class="tag b">Gemini</span></div>
+                        </div>
+
+                        <div class="sticker-card" data-kat="kuliah" onclick="openModal('crud')">
+                            <div class="thumb"><img src="modulCRUD.png" alt="Modul Praktikum CRUD"></div>
+                            <h4 class="font-bold text-lg leading-tight mb-1">Modul Praktikum CRUD</h4>
+                            <p class="text-xs text-gray-600 font-mono mb-2">Asisten Praktikum</p>
+                            <div class="flex gap-1 flex-wrap"><span class="tag">PHP</span><span class="tag b">MySQL</span></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. SERTIFIKAT -->
+<section class="py-28 relative flex justify-center overflow-hidden"
+         style="background-color:#F3EBDD; background-image:linear-gradient(180deg,rgba(141,184,234,.85) 0%,rgba(243,235,221,0) 30%),url('linen.jpg'); background-size:cover; background-position:center;">
+    <div class="max-w-6xl w-full px-4 relative z-10 reveal">
+        <div class="text-center"><div class="pill" style="transform:rotate(-2deg);"><h2 class="text-2xl md:text-3xl">🏅 Sertifikat</h2></div></div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+
+            <div class="cert" data-cert="sertifikat_BRIN.jpg" style="transform:rotate(1deg);">
+                <img class="pic" src="sertifikat_BRIN.jpg" alt="Sertifikat Magang BRIN">
+                <h3>Program Magang BRIN</h3>
+                <p>Pusat Riset Sains Data dan Informasi · 27 Jul 2026</p>
+                <div class="flex gap-2 flex-wrap"><span class="tag">BRIN</span><span class="tag b">Magang MBKM</span></div>
+            </div>
+
+            <div class="cert" data-cert="BuildanAIAgent_Badge20261104-20-pwvgyr_page-0001.jpg" style="transform:rotate(-1deg);">
+                <img class="pic" src="BuildanAIAgent_Badge20261104-20-pwvgyr_page-0001.jpg" alt="Badge IBM SkillsBuild">
+                <h3>Build an AI Agent</h3>
+                <p>IBM SkillsBuild · 4 Nov 2026</p>
+                <div class="flex gap-2 flex-wrap mb-4"><span class="tag">IBM watsonx.ai</span><span class="tag b">AI Agent</span></div>
+                <a href="https://www.credly.com/badges/9308958a-5636-4803-a484-b68fda7eba32/linked_in?t=tnz9nx" target="_blank">Lihat Badge</a>
+            </div>
+
+            <div class="cert" data-cert="belajarpemrogramanjavascript_page-0001.jpg" style="transform:rotate(1deg);">
+                 <img class="pic" src="belajarpemrogramanjavascript_page-0001.jpg" alt="Belajar Dasar Pemrograman Java Scripts">
+                <h3>Belajar Dasar Pemrograman JavaScript</h3>
+                <p>Dicoding · 8 Des 2025</p>
+            </div>
+
+           <div class="cert" data-cert="Belajar Back-End Pemula dengan JavaScript_page-0001.jpg" style="transform:rotate(-1deg);">
+    <img class="pic" src="Belajar Back-End Pemula dengan JavaScript_page-0001.jpg" alt="Sertifikat Belajar Back-End Pemula dengan JavaScript">
+    <h3>Belajar Back-End Pemula dengan JavaScript</h3>
+    <p>Dicoding · 29 Okt 2025</p>
+    <div class="flex gap-2 flex-wrap">
+        <span class="tag">Dicoding</span>
+        <span class="tag b">Back-End Development</span>
+    </div>
+</div>
+
+            <div class="cert" data-cert="Belajar Dasar Cloud dan Gen AI di AWS_page-0001.jpg" style="transform:rotate(1deg);">
+    <img class="pic" src="Belajar Dasar Cloud dan Gen AI di AWS_page-0001.jpg" alt="Sertifikat Belajar Dasar Cloud dan Gen AI di AWS">
+    <h3>Belajar Dasar Cloud dan Gen AI di AWS</h3>
+    <p>Dicoding · 22 Nov 2025</p>
+    <div class="flex gap-2 flex-wrap">
+        <span class="tag">Dicoding</span>
+        <span class="tag b">AWS Cloud & Gen AI</span>
+    </div>
+</div>
+
+           <div class="cert" data-cert="Spec-Driven Development dengan Kiro_page-0001.jpg" style="transform:rotate(-1deg);">
+    <img class="pic" src="Spec-Driven Development dengan Kiro_page-0001.jpg" alt="Sertifikat Spec-Driven Development dengan Kiro">
+    <h3>Spec-Driven Development dengan Kiro</h3>
+    <p>Dicoding · 17 Okt 2026</p>
+    <div class="flex gap-2 flex-wrap">
+        <span class="tag">Dicoding</span>
+        <span class="tag b">AI-Assisted Development</span>
+    </div>
+</div>
+
+            <div class="cert" data-cert="Introduction to Financial Literacy_page-0001.jpg" style="transform:rotate(-1deg);">
+    <img class="pic" src="Introduction to Financial Literacy_page-0001.jpg" alt="Sertifikat Introduction to Financial Literacy">
+    <h3>Introduction to Financial Literacy</h3>
+    <p>Dicoding · 03 Mar 2026</p>
+    <div class="flex gap-2 flex-wrap">
+        <span class="tag">Dicoding</span>
+        <span class="tag b">Financial Literacy</span>
+    </div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="bg-darkgreen text-cream py-6 text-center border-t-4 border-black">
+    <p class="font-mono font-bold text-sm">© 2026 Robiatul Adawiah.</p>
+</footer>
+
+<!-- POPUP DETAIL PROJEK -->
+<div id="project-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="retro-window w-full max-w-lg shadow-[10px_10px_0px_rgba(0,0,0,0.8)]">
+        <div class="retro-titlebar px-2 py-1 flex justify-between items-center text-white">
+            <span class="text-sm font-bold" id="modal-title">Project.exe</span>
+            <button class="retro-btn w-6 h-6 text-black text-xs font-bold" onclick="closeModal()" aria-label="Tutup">X</button>
+        </div>
+        <div class="p-6 bg-white">
+            <h3 id="modal-header" class="font-serif italic text-3xl text-pinky mb-2" style="-webkit-text-stroke:1px #1F4D2B;"></h3>
+            <p id="modal-desc" class="font-medium mb-4"></p>
+            <p class="font-mono text-sm mb-4"><strong>Stack:</strong> <span id="modal-stack"></span></p>
+            <a id="modal-link" href="#" target="_blank" class="inline-block bg-cream border-2 border-darkgreen px-4 py-2 font-bold shadow-sticker hover:translate-y-1 hover:shadow-none transition-all"></a>
+        </div>
+    </div>
+</div>
+
+<!-- LIGHTBOX SERTIFIKAT -->
+<div id="certLightbox" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.75); align-items:center; justify-content:center; padding:16px; cursor:zoom-out;">
+    <button style="position:absolute; top:16px; right:20px; background:#d4d0c8; border:2px outset #fff; width:36px; height:36px; font-weight:bold;" aria-label="Tutup">X</button>
+    <img id="certLightboxImg" src="" alt="Sertifikat" style="max-width:min(92vw,900px); max-height:90vh; border:4px solid #fff; box-shadow:10px 10px 0 rgba(0,0,0,.5); background:#fff;">
+</div>
+
+<!-- BSOD (EASTER EGG) -->
+<div id="bsod">
+    <h1 class="text-2xl mb-4 bg-white text-blue-800 inline-block px-2 font-bold self-start">Windows</h1>
+    <p class="mb-4">A fatal exception 0E has occurred at 0028:C0011E36 in VXD VMM(01) + 00010E36.<br>The current application will be terminated.</p>
+    <p class="mb-4">*  Press any key to terminate the current application.<br>*  Press CTRL+ALT+DEL again to restart your computer. You will lose any unsaved information in all applications.</p>
+    <p class="mb-8 text-center mt-12">Press any key to continue _</p>
+    <p class="text-xs text-yellow-300 mt-auto">Haha ketipu! Ini cuma easter egg ala Y2K. Tekan tombol apa saja untuk kembali. - Atul</p>
+</div>
+
+<script>
+// 1. Scroll reveal
+function reveal() {
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+  });
+}
+window.addEventListener('scroll', reveal);
+reveal();
+
+// 2. Jendela projek: minimize & close
+const mainWindow = document.getElementById('mainWindow');
+const windowContent = document.getElementById('windowContent');
+let isMinimized = false;
+document.getElementById('btnMin').addEventListener('click', function () {
+  mainWindow.style.height = isMinimized ? '600px' : 'auto';
+  windowContent.style.display = isMinimized ? 'flex' : 'none';
+  isMinimized = !isMinimized;
+});
+document.getElementById('btnClose').addEventListener('click', function () {
+  mainWindow.style.display = 'none';
+  setTimeout(function () { alert('Ups, kamu menutup jendelanya. Refresh halaman untuk memunculkan kembali!'); }, 500);
+});
+
+// 3. Filter projek lewat folder sidebar
+function filterProjek(kat) {
+  document.querySelectorAll('[data-kat]').forEach(function (card) {
+    card.style.display = (kat === 'semua' || card.dataset.kat === kat) ? '' : 'none';
+  });
+}
+
+// 4. Popup detail projek (isi data di sini)
+const projects = {
+  mysre: {
+    title: 'MySRE.exe', header: 'MySRE Chatbot',
+    desc: 'Sistem chatbot Agentic RAG untuk ekstraksi literatur ilmiah, dikembangkan tim di BRIN. Peranku: melatih chatbot, mengevaluasi akurasi jawaban dan kecepatan responsnya, serta membantu ekstraksi data. Teknologi tim: Python, LangGraph, Neo4j, LLM.',
+    stack: 'Evaluasi RAG, Pelatihan Chatbot',
+    link: '', linkText: ''
+  },
+  capstone: {
+    title: 'Capstone.exe', header: 'Chatbot Asisten Praktikum',
+    desc: 'Chatbot RAG yang menjawab pertanyaan seputar materi praktikum Pemrograman Web (form dan CRUD). Dibuat sebagai capstone program IBM SkillsBuild x Hacktiv8 "AI Agent for Programming", dan program ini sudah diselesaikan penuh dengan sertifikat "Build an AI Agent".',
+    stack: 'Langflow, AstraDB, Gemini',
+    link: 'https://github.com/1RobiatulAdawiah/langflow-ibm', linkText: 'Lihat Github'
+  },
+  crud: {
+    title: 'Praktikum.exe', header: 'Modul Praktikum CRUD',
+    desc: 'Modul praktikum Pemrograman Web yang aku susun sebagai asisten praktikum: CRUD data mahasiswa dan mata kuliah, lalu input KRS yang terintegrasi dengan data mata kuliah.',
+    stack: 'PHP, MySQL, XAMPP',
+    link: 'https://github.com/1RobiatulAdawiah/modul-praktikum-crud-php', linkText: 'Lihat di GitHub'
+}
+  // Kalau sudah punya repo GitHub sendiri, isi link: 'https://github.com/...' dan linkText: 'Lihat di GitHub'
+};
+
+const modal = document.getElementById('project-modal');
+function openModal(id) {
+  const d = projects[id];
+  document.getElementById('modal-title').innerText = d.title;
+  document.getElementById('modal-header').innerText = d.header;
+  document.getElementById('modal-desc').innerText = d.desc;
+  document.getElementById('modal-stack').innerText = d.stack;
+  const a = document.getElementById('modal-link');
+  a.style.display = d.link ? 'inline-block' : 'none';   // tombol disembunyikan kalau belum ada link
+  a.href = d.link || '#';
+  a.innerText = d.linkText;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+// 5. Lightbox sertifikat
+const lb = document.getElementById('certLightbox');
+const lbImg = document.getElementById('certLightboxImg');
+document.querySelectorAll('[data-cert]').forEach(function (card) {
+  card.style.cursor = 'zoom-in';
+  card.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    lbImg.src = card.dataset.cert;
+    lb.style.display = 'flex';
+  });
+});
+lb.addEventListener('click', function () { lb.style.display = 'none'; });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { lb.style.display = 'none'; closeModal(); }
+});
+
+// 6. Easter egg BSOD
+const bsod = document.getElementById('bsod');
+document.getElementById('easterEggTrigger').addEventListener('click', function () {
+  bsod.style.display = 'flex';
+  function hide() {
+    bsod.style.display = 'none';
+    document.removeEventListener('keydown', hide);
+    bsod.removeEventListener('click', hide);
+  }
+  setTimeout(function () {
+    document.addEventListener('keydown', hide);
+    bsod.addEventListener('click', hide);
+  }, 100);
+});
+</script>
+</body>
+</html>
